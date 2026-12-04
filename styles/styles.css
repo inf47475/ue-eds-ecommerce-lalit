@@ -319,7 +319,39 @@ main > .section:first-of-type {
 /* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+main .section.light {
+  background-color: var(--light-color);
+}
+
+main .section.highlight,
+main .section:has(> .default-content-wrapper > p:first-child > strong) {
+  background-color: #FFA500;
+  color: #102b4c;
+  padding: 56px 0;
+}
+
+main .section.highlight > .default-content-wrapper,
+main .section:has(> .default-content-wrapper > p:first-child > strong) > .default-content-wrapper {
+  max-width: 1100px;
+  text-align: center;
+}
+
+main .section.highlight > .default-content-wrapper > p:first-child,
+main .section:has(> .default-content-wrapper > p:first-child > strong) > .default-content-wrapper > p:first-child {
+  margin: 0 0 16px;
+  color: #165db0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+main .section.highlight > .default-content-wrapper > p:nth-child(2),
+main .section:has(> .default-content-wrapper > p:first-child > strong) > .default-content-wrapper > p:nth-child(2) {
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.6;
 }

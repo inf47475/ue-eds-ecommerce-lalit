@@ -3,25 +3,106 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 280px));
+  justify-content: center;
   gap: 24px;
 }
 
+main .section.cards-container > .default-content-wrapper {
+  max-width: 888px;
+  padding: 0;
+}
+
+main .section.cards-container > .default-content-wrapper h2 {
+  margin: 0 0 24px;
+  color: #102b4c;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+main .section.cards-container > .default-content-wrapper h2::after {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background-color: #165db0;
+  content: '';
+}
+
 .cards > ul > li {
-  border: 1px solid #dadada;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dce5ec;
+  border-radius: 12px;
   background-color: var(--background-color);
+  box-shadow: 0 2px 10px rgb(16 43 76 / 7%);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.cards > ul > li:hover {
+  transform: translateY(-4px);
+  border-color: #b7ccdc;
+  box-shadow: 0 10px 24px rgb(16 43 76 / 14%);
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  flex: 1;
+  margin: 0;
+  padding: 20px;
 }
 
 .cards .cards-card-image {
   line-height: 0;
 }
 
+.cards .cards-card-image picture {
+  display: block;
+}
+
 .cards > ul > li img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-body > p:first-child {
+  margin: 0 0 12px;
+  color: #102b4c;
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cards .cards-card-body > p:not(:first-child) {
+  margin: 0;
+  color: #46596c;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards > ul > li {
+    transition: none;
+  }
+
+  .cards > ul > li:hover {
+    transform: none;
+  }
+}
+
+@media (width < 952px) {
+  main .section.cards-container > .default-content-wrapper {
+    max-width: 584px;
+  }
+}
+
+@media (width < 632px) {
+  main .section.cards-container > .default-content-wrapper {
+    max-width: 280px;
+  }
 }
