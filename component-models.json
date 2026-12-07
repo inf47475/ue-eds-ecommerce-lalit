@@ -159,8 +159,8 @@
         "valueType": "string"
       },
       {
-          "component": "aem-content",
-          "name": "link",
+          "component": "link",
+          "name": "text",
           "label": "Link",
           "valueType": "string"
       }
