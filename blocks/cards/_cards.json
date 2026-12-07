@@ -50,9 +50,15 @@
           "valueType": "string"
         },
         {
-          "component": "link",
-          "name": "text",
-          "label": "Link",
+          "component": "text-input",
+          "name": "linkText",
+          "label": "Link Text",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Link URL",
           "valueType": "string"
         }
       ]
