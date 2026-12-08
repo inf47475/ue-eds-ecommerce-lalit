@@ -161,6 +161,11 @@ header nav .nav-sections {
   visibility: hidden;
 }
 
+html {
+  scroll-behavior: smooth;                 
+  scroll-padding-top: var(--nav-height); 
+}
+
 header nav[aria-expanded='true'] .nav-sections {
   display: block;
   visibility: visible;

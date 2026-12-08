@@ -139,6 +139,20 @@ export default async function decorate(block) {
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
+    navSections.querySelectorAll(':scope .default-content-wrapper > p').forEach((linksParagraph) => {
+      const links = linksParagraph.querySelectorAll('a');
+      if (!links.length) return;
+
+      const ul = document.createElement('ul');
+      links.forEach((link) => {
+        const li = document.createElement('li');
+        link.classList.remove('button', 'primary', 'secondary', 'accent');
+        li.append(link);
+        ul.append(li);
+      });
+      linksParagraph.replaceWith(ul);
+    });
+
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
       navSection.addEventListener('click', () => {
@@ -147,6 +161,12 @@ export default async function decorate(block) {
           toggleAllNavSections(navSections);
           navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         }
+      });
+    });
+
+    navSections.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!isDesktop.matches) toggleMenu(nav, navSections, false);
       });
     });
   }

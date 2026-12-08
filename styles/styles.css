@@ -298,6 +298,7 @@ main img {
 /* sections */
 main > .section {
   margin: 40px 0;
+  scroll-margin-top: 100px;
 }
 
 main > .section > div {

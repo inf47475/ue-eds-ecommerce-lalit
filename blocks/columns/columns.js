@@ -13,6 +13,11 @@ export default function decorate(block) {
           picWrapper.classList.add('columns-img-col');
         }
       }
+
+      const storyTitle = col.querySelector('p > strong');
+      if (storyTitle?.textContent.trim() === 'LADAKH: A JOURNEY BEYOND THE CLOUDS') {
+        col.id = 'stories';
+      }
     });
   });
 }
