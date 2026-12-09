@@ -158,10 +158,16 @@
         "label": "Eyebrow"
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
         "component": "richtext",
-        "name": "text",
+        "name": "Description",
         "value": "",
-        "label": "Text",
+        "label": "Description",
         "valueType": "string"
       },
       {
@@ -232,10 +238,16 @@
         "value": ""
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
         "component": "richtext",
-        "name": "text",
+        "name": "Description",
         "value": "",
-        "label": "Text",
+        "label": "Description",
         "valueType": "string"
       },
       {
