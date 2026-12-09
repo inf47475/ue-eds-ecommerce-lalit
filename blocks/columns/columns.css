@@ -30,14 +30,22 @@
     flex: 1;
     order: unset;
   }
+
+  .columns.image-right > div > .columns-img-col {
+    order: 1;
+  }
+
+  .columns.image-right > div > div:not(.columns-img-col) {
+    order: 0;
+  }
 }
 
-main .section:has(#planning-by-season) {
+main .section.planning {
   background: linear-gradient(180deg, #eff7fc 0%, #fff 100%);
   padding: 48px 0 56px;
 }
 
-main .section:has(#every-destination-starts-with-a-good-briefing) > .default-content-wrapper {
+main .section.callout > .default-content-wrapper {
   box-sizing: border-box;
   max-width: 1200px;
   border-left: 6px solid #48b2e8;
@@ -48,14 +56,14 @@ main .section:has(#every-destination-starts-with-a-good-briefing) > .default-con
   box-shadow: 0 16px 36px rgb(16 43 76 / 18%);
 }
 
-main .section:has(#every-destination-starts-with-a-good-briefing) h4 {
+main .section.callout > .default-content-wrapper > h4 {
   margin: 0 0 16px;
   color: #fff;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.2;
 }
 
-main .section:has(#every-destination-starts-with-a-good-briefing) > .default-content-wrapper > p:not(.button-wrapper) {
+main .section.callout > .default-content-wrapper > p:not(.button-wrapper) {
   max-width: 1000px;
   margin: 0 0 24px;
   color: rgb(255 255 255 / 90%);
@@ -63,26 +71,26 @@ main .section:has(#every-destination-starts-with-a-good-briefing) > .default-con
   line-height: 1.7;
 }
 
-main .section:has(#every-destination-starts-with-a-good-briefing) .button-wrapper {
+main .section.callout .button-wrapper {
   margin: 0;
 }
 
-main .section:has(#every-destination-starts-with-a-good-briefing) a.button.primary {
+main .section.callout a.button.primary {
   border-color: #fff;
   background-color: #fff;
   color: #102b4c;
   transition: transform 180ms ease, background-color 180ms ease;
 }
 
-main .section:has(#every-destination-starts-with-a-good-briefing) a.button.primary:hover,
-main .section:has(#every-destination-starts-with-a-good-briefing) a.button.primary:focus-visible {
+main .section.callout a.button.primary:hover,
+main .section.callout a.button.primary:focus-visible {
   transform: translateY(-2px);
   border-color: #eaf4fb;
   background-color: #eaf4fb;
   color: #102b4c;
 }
 
-main .section:has(#planning-by-season) h3#planning-by-season {
+main .section.planning > .default-content-wrapper > h3 {
   margin: 0 0 32px;
   color: #102b4c;
   font-size: clamp(1.5rem, 3vw, 2.25rem);
@@ -91,7 +99,7 @@ main .section:has(#planning-by-season) h3#planning-by-season {
   text-transform: uppercase;
 }
 
-main .section:has(#planning-by-season) h3#planning-by-season::after {
+main .section.planning > .default-content-wrapper > h3::after {
   display: block;
   width: 64px;
   height: 4px;
@@ -101,16 +109,16 @@ main .section:has(#planning-by-season) h3#planning-by-season::after {
   content: '';
 }
 
-main .section:has(#planning-by-season) > .columns-wrapper {
+main .section.planning > .columns-wrapper {
   margin-top: 24px;
 }
 
-main .section:has(#planning-by-season) .columns-3-cols > div {
+main .section.planning .columns-3-cols > div {
   align-items: stretch;
   gap: 16px;
 }
 
-main .section:has(#planning-by-season) .columns-3-cols > div > div {
+main .section.planning .columns-3-cols > div > div {
   box-sizing: border-box;
   border: 1px solid #dce5ec;
   border-radius: 16px;
@@ -120,12 +128,12 @@ main .section:has(#planning-by-season) .columns-3-cols > div > div {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-main .section:has(#planning-by-season) .columns-3-cols > div > div:hover {
+main .section.planning .columns-3-cols > div > div:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 26px rgb(16 43 76 / 14%);
 }
 
-main .section:has(#planning-by-season) .columns-3-cols > div > div > p:first-child {
+main .section.planning .columns-3-cols > div > div > p:first-child {
   margin: 0 0 12px;
   color: #165db0;
   font-size: var(--heading-font-size-s);
@@ -133,7 +141,7 @@ main .section:has(#planning-by-season) .columns-3-cols > div > div > p:first-chi
   letter-spacing: 0.03em;
 }
 
-main .section:has(#planning-by-season) .columns-3-cols > div > div > p:not(:first-child) {
+main .section.planning .columns-3-cols > div > div > p:not(:first-child) {
   margin: 0;
   color: #46596c;
   font-size: clamp(1rem, 1.2vw, 1.1rem);
@@ -141,26 +149,26 @@ main .section:has(#planning-by-season) .columns-3-cols > div > div > p:not(:firs
 }
 
 @media (width >= 900px) {
-  main .section:has(#planning-by-season) .columns-3-cols > div {
+  main .section.planning .columns-3-cols > div {
     gap: 20px;
   }
 }
 
 @media (width < 600px) {
-  main .section:has(#every-destination-starts-with-a-good-briefing) > .default-content-wrapper {
+  main .section.callout > .default-content-wrapper {
     border-left-width: 4px;
     border-radius: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main .section:has(#every-destination-starts-with-a-good-briefing) a.button.primary,
-  main .section:has(#planning-by-season) .columns-3-cols > div > div {
+  main .section.callout a.button.primary,
+  main .section.planning .columns-3-cols > div > div {
     transition: none;
   }
 
-  main .section:has(#every-destination-starts-with-a-good-briefing) a.button.primary:hover,
-  main .section:has(#planning-by-season) .columns-3-cols > div > div:hover {
+  main .section.callout a.button.primary:hover,
+  main .section.planning .columns-3-cols > div > div:hover {
     transform: none;
   }
 }

@@ -33,6 +33,14 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Planning",
+              "value": "planning"
+            },
+            {
+              "name": "Callout",
+              "value": "callout"
             }
           ]
         }
