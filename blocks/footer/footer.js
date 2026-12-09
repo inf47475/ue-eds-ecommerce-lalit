@@ -1,6 +1,12 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
+const socialLinks = {
+  'icon-instagram': { href: 'https://www.instagram.com/', label: 'Instagram' },
+  'icon-facebook': { href: 'https://www.facebook.com/', label: 'Facebook' },
+  'icon-twitter': { href: 'https://x.com/', label: 'X' },
+};
+
 /**
  * loads and decorates the footer
  * @param {Element} block The footer block element
@@ -34,7 +40,18 @@ export default async function decorate(block) {
 
   for (let i = 0; i < items.length; i += 1) {
     const item = items[i];
-    if (item.querySelector('.icon')) {
+    const icon = item.querySelector('.icon');
+    if (icon) {
+      const socialLink = Object.entries(socialLinks)
+        .find(([iconClass]) => icon.classList.contains(iconClass));
+      if (socialLink && !icon.closest('a')) {
+        const [, { href, label }] = socialLink;
+        const link = document.createElement('a');
+        link.href = href;
+        link.setAttribute('aria-label', label);
+        icon.replaceWith(link);
+        link.append(icon);
+      }
       social.append(item);
     } else if (item.textContent.trim().toLowerCase().startsWith('copyright')) {
       copyright.append(item);
