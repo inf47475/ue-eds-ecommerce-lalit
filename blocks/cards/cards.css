@@ -9,7 +9,6 @@
 
 main .section.cards-container > .default-content-wrapper {
   max-width: 1200px;
-  padding: 0;
 }
 
 main .section.cards-container > .default-content-wrapper h2 {
@@ -19,6 +18,7 @@ main .section.cards-container > .default-content-wrapper h2 {
   letter-spacing: 0.03em;
   line-height: 1.15;
   text-transform: uppercase;
+  padding: 21px 0;
 }
 
 main .section.cards-container > .default-content-wrapper h2::after {
@@ -89,6 +89,7 @@ main .section.cards-container > .default-content-wrapper h2::after {
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   font-weight: 700;
   line-height: 1.2;
+  margin-top: 21px;
 }
 
 .cards .cards-card-image + .cards-card-body > p:first-child {
