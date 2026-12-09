@@ -7,6 +7,15 @@ export default function decorate(block) {
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
+    const textFields = [...row.children].filter((field) => (
+      !field.querySelector('picture, img, a') && field.textContent.trim()
+    ));
+    const titleField = textFields[textFields.length - 2];
+    if (titleField && !titleField.querySelector('h3')) {
+      const title = document.createElement('h3');
+      title.textContent = titleField.textContent.trim();
+      titleField.replaceChildren(title);
+    }
     while (row.firstElementChild) li.append(row.firstElementChild);
     [...li.children].forEach((div) => {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';

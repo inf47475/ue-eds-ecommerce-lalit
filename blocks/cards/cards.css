@@ -78,12 +78,8 @@ main .section.cards-container > .default-content-wrapper h2::after {
   margin: 0;
   color: #46596c;
   font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 400;
   line-height: 1.5;
-}
-
-.cards .cards-card-body > p:first-child {
-  color: #102b4c;
-  font-weight: 700;
 }
 
 .cards .cards-card-body h3,
@@ -91,11 +87,8 @@ main .section.cards-container > .default-content-wrapper h2::after {
   margin: 0 0 8px;
   color: #102b4c;
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 700;
   line-height: 1.2;
-}
-
-.cards .cards-card-body > p:not(:first-child) {
-  font-weight: 400;
 }
 
 .cards .cards-card-image + .cards-card-body > p:first-child {
